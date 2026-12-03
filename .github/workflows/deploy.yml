@@ -1,0 +1,48 @@
+name: Publish portfolio to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Extract portfolio source
+        run: unzip -q page6-github-pages.zip -d site
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: site/vadim-page6/package-lock.json
+      - run: npm ci
+        working-directory: site/vadim-page6
+      - run: npm run build:pages
+        working-directory: site/vadim-page6
+        env:
+          SITE_URL: https://sanset-sin.github.io
+          SITE_BASE: /vadim-3d-portfolio-page-6/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site/vadim-page6/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
