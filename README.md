@@ -1,7 +1,7 @@
 # Портфолио Вадима Попова · Page 6
 
-Публичный сайт: https://vadim-portfolio-page-6.wallehing.chatgpt.site
+Публичный сайт: https://sanset-sin.github.io/vadim-3d-portfolio-page-6/
 
-Версия GitHub Pages публикуется автоматически из `page6-github-pages.zip` через `.github/workflows/deploy.yml`. Полные исходники сайта и медиа доступны в `vadim-page6-source.zip`; архив для GitHub Pages включает исходники, адаптированные для статического хостинга. После распаковки: `npm ci`, `npm run dev`. Версия GitHub Pages направляет оформление заказа на основную рабочую форму сайта.
+GitHub Pages публикует сайт автоматически из `page6-github-pages.zip` через `.github/workflows/deploy.yml`. Полные исходники и медиа доступны в `vadim-page6-source.zip`. Для локального запуска распакуйте архив и выполните `npm ci`, затем `npm run dev`.
 
-В архиве находятся 25 авторских кадров пяти проектов, три браузерных видео MP4, шрифты, компоненты, стили и исходники Astro.
+В архиве находятся авторские кадры пяти проектов, браузерные видео MP4, шрифты, компоненты, стили и исходники Astro.
