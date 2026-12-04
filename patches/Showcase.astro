@@ -1,0 +1,55 @@
+---
+import { projects, projectURL, number } from '../data/portfolio.js';
+import Media from './Media.astro';
+import Icon from './Icon.astro';
+import Action from './Action.astro';
+const previewRatios = {
+  geo: 1920 / 1080,
+  snow: 1920 / 1080,
+  cloth: 1920 / 1140,
+  ginger: 1920 / 1080,
+  motion: 1090 / 812
+};
+const reelRatios = { desktop: 1399 / 715, mobile: 358 / 259 };
+function previewBounds(project) {
+  const imageRatio = previewRatios[project.id];
+  const dimensions = Object.fromEntries(Object.entries(reelRatios).flatMap(([viewport, reelRatio]) => [
+    [`--reel-${viewport}-width`, `${Math.min(1, imageRatio / reelRatio) * 100}%`],
+    [`--reel-${viewport}-height`, `${Math.min(1, reelRatio / imageRatio) * 100}%`]
+  ]));
+  return Object.entries(dimensions).map(([name, value]) => `${name}:${value}`).join(';');
+}
+---
+<section class="showcase" id="works" aria-labelledby="works-title" data-showcase>
+  <div class="wrap showcase-grid">
+    <h2 id="works-title">Работы</h2>
+    <div class="showcase-tabs" role="tablist" aria-label="Выбрать работу">
+      {projects.map((project, index) => (
+        <button role="tab" type="button" id={'choose-' + project.id} aria-controls={'panel-' + project.id} aria-selected={index === 0 ? 'true' : 'false'} tabindex={index === 0 ? 0 : -1} data-choice={index}>
+          <span class="mono">{number(index)}</span>
+          <span class="choice-text"><strong>{project.title}</strong><small class="mono">{project.category}</small></span>
+          <Icon name="next" />
+          <span class="sr-only only-mobile">{project.title}</span>
+        </button>
+      ))}
+    </div>
+    <p class="showcase-note">3D-сцены, персонажи и анимация.</p>
+    <div class="showcase-panels">
+      {projects.map((project, index) => (
+        <div role="tabpanel" class="showcase-panel" id={'panel-' + project.id} aria-labelledby={'choose-' + project.id} hidden={index !== 0} data-panel={index} data-project={project.id}>
+          <a href={projectURL(project)} class="show-reel" aria-label={'Открыть проект «' + project.title + '»'} draggable="false" data-reel>
+            <span class="reel-image-frame" style={previewBounds(project)}>
+              <Media project={project} frame={project.id === 'motion' ? 4 : 0} fit="contain" eager priority={index === 0} />
+              <span class="crop" aria-hidden="true"></span>
+            </span>
+          </a>
+          <div class="show-caption">
+            <span class="mono show-counter">{number(index)} / 05</span><div><h3>{project.title}</h3><p class="mono">{project.category}</p></div>
+            <Action href={projectURL(project)} label="Открыть" class="open-reel" />
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+

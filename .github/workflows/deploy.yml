@@ -20,7 +20,11 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Extract portfolio source
-        run: unzip -q page6-github-pages.zip -d site
+        run: |
+          unzip -q page6-github-pages.zip -d site
+          cp patches/Showcase.astro site/vadim-page6/src/components/Showcase.astro
+          cp patches/project.astro 'site/vadim-page6/src/pages/projects/[slug].astro'
+          cp patches/desk.css site/vadim-page6/src/styles/desk.css
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
